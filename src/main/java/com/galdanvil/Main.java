@@ -56,7 +56,7 @@ public class Main {
 
     // 3. Определение цвета
     public static void printColor() {
-        int value = 101; // Можешь поменять значение для теста
+        int value = 101; 
         if (value <= 0) {
             System.out.println("Красный");
         } else if (value > 0 && value <= 100) {
