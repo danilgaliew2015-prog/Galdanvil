@@ -1,41 +1,66 @@
 package com.galdanvil;
 
 public class Main {
-    public static void main(String[] args) {
-        // --- Задание 1 ---
-        Bowl bowl = new Bowl(10);
-        Cat cat1 = new Cat("Барсик");
-        Cat cat2 = new Cat("Мурзик");
-        Dog dog1 = new Dog("Бобик");
 
-        Cat[] cats = {cat1, cat2};
-        cat1.eat(bowl, 6);
-        cat2.eat(bowl, 5); // Не хватит еды
-
-        for (Cat cat : cats) {
-            System.out.println("Кот " + cat.name + " сыт: " + cat.isFull());
+    
+    public static void processArray(String[][] arr) throws MyArraySizeException, MyArrayDataException {
+       
+        if (arr.length != 4) {
+            throw new MyArraySizeException("Неверный размер массива. Ожидалось 4 строки, а получено: " + arr.length);
+        }
+        for (int i = 0; i < arr.length; i++) {
+            if (arr[i].length != 4) {
+                throw new MyArraySizeException("Неверный размер массива. В строке " + i + " ожидалось 4 столбца, а получено: " + arr[i].length);
+            }
         }
 
-        bowl.addFood(20);
-        cat2.eat(bowl, 5);
-        System.out.println("Кот " + cat2.name + " сыт: " + cat2.isFull());
+       
+        int sum = 0;
+        for (int i = 0; i < 4; i++) {
+            for (int j = 0; j < 4; j++) {
+                String cell = arr[i][j];
+                try {
+                    sum += Integer.parseInt(cell);
+                } catch (NumberFormatException e) {
+                     throw new MyArrayDataException("Неверные данные в ячейке [" + i + "][" + j + "]. Значение: '" + cell + "'");
+                }
+            }
+        }
 
-        dog1.run(150);
-        dog1.swim(5);
-        cat1.swim(10);
-
-        System.out.println("Всего животных: " + Animal.countAnimals);
-        System.out.println("Всего котов: " + Cat.countCats);
-        System.out.println("Всего собак: " + Dog.countDogs);
-
-        // --- Задание 2 ---
-        System.out.println("\n--- Геометрия ---");
-        Shape circle = new Circle(5.0, "Красный", "Черный");
-        Shape rectangle = new Rectangle(4.0, 6.0, "Синий", "Белый");
-        Shape triangle = new Triangle(3.0, 4.0, 5.0, "Зеленый", "Желтый");
-
-        circle.printInfo();
-        rectangle.printInfo();
-        triangle.printInfo();
+        System.out.println("Сумма всех элементов массива: " + sum);
     }
+
+    public static void main(String[] args) {
+      
+        System.out.println("--- Проверка массива 4x4 ---");
+
+        
+        String[][] goodArray = {
+                {"1", "2", "3", "4"},
+                {"5", "6", "7", "8"},
+                {"9", "10", "11", "12"},
+                {"13", "14", "15", "16"} 
+        };
+
+        try {
+            processArray(goodArray);
+        } catch (MyArraySizeException e) {
+            System.out.println("ОШИБКА РАЗМЕРА: " + e.getMessage());
+        } catch (MyArrayDataException e) {
+            System.out.println("ОШИБКА ДАННЫХ: " + e.getMessage());
+        }
+
+       
+        System.out.println("\n--- Проверка ArrayIndexOutOfBoundsException ---");
+        int[] numbers = {10, 20, 30};
+
+        try {
+            System.out.println("Пытаемся получить элемент по индексу 5...");
+            int value = numbers[5];
+            System.out.println(value);
+        } catch (ArrayIndexOutOfBoundsException e) {
+            System.out.println("ИСКЛЮЧЕНИЕ: Выход за пределы массива! Индекс 5 не существует.");
+        } finally {
+            System.out.println("Этот блок выполнится в любом случае (finally).");
+        }
 }
