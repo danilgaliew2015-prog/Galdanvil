@@ -2,21 +2,40 @@ package com.galdanvil;
 
 public class Main {
     public static void main(String[] args) {
-        Product[] productsArray = new Product[5];
+        // --- Задание 1 ---
+        Bowl bowl = new Bowl(10);
+        Cat cat1 = new Cat("Барсик");
+        Cat cat2 = new Cat("Мурзик");
+        Dog dog1 = new Dog("Бобик");
 
-        productsArray[0] = new Product("Samsung S25 Ultra", "01.02.2025", "Samsung Corp.", "Korea", 5599, true);
-        productsArray[1] = new Product("iPhone 15 Pro", "15.09.2024", "Apple", "China", 6500, false);
-        productsArray[2] = new Product("Xiaomi 14", "10.11.2024", "Xiaomi", "China", 3500, true);
-        productsArray[3] = new Product("Google Pixel 8", "20.10.2024", "Google", "Vietnam", 4200, false);
-        productsArray[4] = new Product("Nothing Phone 2", "05.07.2024", "Nothing", "India", 3000, true);
+        Cat[] cats = {cat1, cat2};
+        cat1.eat(bowl, 6);
+        cat2.eat(bowl, 5); // Не хватит еды
 
-        System.out.println("--- Список товаров ---");
-        for (int i = 0; i < productsArray.length; i++) {
-            productsArray[i].printInfo();
+        for (Cat cat : cats) {
+            System.out.println("Кот " + cat.name + " сыт: " + cat.isFull());
         }
 
-        System.out.println("\n--- Информация о парке ---");
-        Park.Attraction ferrisWheel = new Park.Attraction("Колесо обозрения", "10:00 - 22:00", 500);
-        ferrisWheel.printInfo();
+        bowl.addFood(20);
+        cat2.eat(bowl, 5);
+        System.out.println("Кот " + cat2.name + " сыт: " + cat2.isFull());
+
+        dog1.run(150);
+        dog1.swim(5);
+        cat1.swim(10);
+
+        System.out.println("Всего животных: " + Animal.countAnimals);
+        System.out.println("Всего котов: " + Cat.countCats);
+        System.out.println("Всего собак: " + Dog.countDogs);
+
+        // --- Задание 2 ---
+        System.out.println("\n--- Геометрия ---");
+        Shape circle = new Circle(5.0, "Красный", "Черный");
+        Shape rectangle = new Rectangle(4.0, 6.0, "Синий", "Белый");
+        Shape triangle = new Triangle(3.0, 4.0, 5.0, "Зеленый", "Желтый");
+
+        circle.printInfo();
+        rectangle.printInfo();
+        triangle.printInfo();
     }
 }
