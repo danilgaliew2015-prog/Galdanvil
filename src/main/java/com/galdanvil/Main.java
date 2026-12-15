@@ -2,9 +2,9 @@ package com.galdanvil;
 
 public class Main {
 
-    
+
     public static void processArray(String[][] arr) throws MyArraySizeException, MyArrayDataException {
-       
+
         if (arr.length != 4) {
             throw new MyArraySizeException("Неверный размер массива. Ожидалось 4 строки, а получено: " + arr.length);
         }
@@ -14,7 +14,7 @@ public class Main {
             }
         }
 
-       
+
         int sum = 0;
         for (int i = 0; i < 4; i++) {
             for (int j = 0; j < 4; j++) {
@@ -22,7 +22,7 @@ public class Main {
                 try {
                     sum += Integer.parseInt(cell);
                 } catch (NumberFormatException e) {
-                     throw new MyArrayDataException("Неверные данные в ячейке [" + i + "][" + j + "]. Значение: '" + cell + "'");
+                    throw new MyArrayDataException("Неверные данные в ячейке [" + i + "][" + j + "]. Значение: '" + cell + "'");
                 }
             }
         }
@@ -31,15 +31,15 @@ public class Main {
     }
 
     public static void main(String[] args) {
-      
+
         System.out.println("--- Проверка массива 4x4 ---");
 
-        
+
         String[][] goodArray = {
                 {"1", "2", "3", "4"},
                 {"5", "6", "7", "8"},
                 {"9", "10", "11", "12"},
-                {"13", "14", "15", "16"} 
+                {"13", "14", "15", "16"}
         };
 
         try {
@@ -50,7 +50,7 @@ public class Main {
             System.out.println("ОШИБКА ДАННЫХ: " + e.getMessage());
         }
 
-       
+
         System.out.println("\n--- Проверка ArrayIndexOutOfBoundsException ---");
         int[] numbers = {10, 20, 30};
 
@@ -63,4 +63,5 @@ public class Main {
         } finally {
             System.out.println("Этот блок выполнится в любом случае (finally).");
         }
+    }
 }
