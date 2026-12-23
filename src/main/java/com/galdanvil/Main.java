@@ -1,6 +1,8 @@
 package com.galdanvil;
 
-public class Main {
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.Set;
 
 
     public static void processArray(String[][] arr) throws MyArraySizeException, MyArrayDataException {
@@ -26,8 +28,6 @@ public class Main {
                 }
             }
         }
-
-        System.out.println("Сумма всех элементов массива: " + sum);
     }
 
     public static void main(String[] args) {
