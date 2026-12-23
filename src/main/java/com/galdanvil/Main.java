@@ -4,48 +4,64 @@ import java.util.HashSet;
 import java.util.Iterator;
 import java.util.Set;
 
-public class Main {
+
+    public static void processArray(String[][] arr) throws MyArraySizeException, MyArrayDataException {
+
+        if (arr.length != 4) {
+            throw new MyArraySizeException("Неверный размер массива. Ожидалось 4 строки, а получено: " + arr.length);
+        }
+        for (int i = 0; i < arr.length; i++) {
+            if (arr[i].length != 4) {
+                throw new MyArraySizeException("Неверный размер массива. В строке " + i + " ожидалось 4 столбца, а получено: " + arr[i].length);
+            }
+        }
+
+
+        int sum = 0;
+        for (int i = 0; i < 4; i++) {
+            for (int j = 0; j < 4; j++) {
+                String cell = arr[i][j];
+                try {
+                    sum += Integer.parseInt(cell);
+                } catch (NumberFormatException e) {
+                    throw new MyArrayDataException("Неверные данные в ячейке [" + i + "][" + j + "]. Значение: '" + cell + "'");
+                }
+            }
+        }
+    }
+
     public static void main(String[] args) {
-        System.out.println("--- Задание 1: Студенты ---");
-        Set<Student> students = new HashSet<>();
-        students.add(new Student("Иван", "A-1", 1, 4.5));
-        students.add(new Student("Петр", "A-1", 1, 2.5));
-        students.add(new Student("Мария", "A-2", 2, 4.8));
-        students.add(new Student("Олег", "A-2", 2, 2.9));
-        students.add(new Student("Анна", "A-3", 3, 3.5));
 
-        System.out.println("Список до обработки: " + students);
-        processStudents(students);
-        System.out.println("Список после обработки: " + students);
+        System.out.println("--- Проверка массива 4x4 ---");
 
-        printStudents(students, 2);
-               System.out.println("\n--- Задание 2: Телефонный справочник ---");
-        PhoneBook phoneBook = new PhoneBook();
-        phoneBook.add("Иванов", "+79991112233");
-        phoneBook.add("Иванов", "+79994445566");
-        phoneBook.add("Петров", "+79998887766");
 
-        System.out.println("Телефоны Иванова: " + phoneBook.get("Иванов"));
-        System.out.println("Телефоны Петрова: " + phoneBook.get("Петров"));
-        System.out.println("Телефоны Сидорова: " + phoneBook.get("Сидоров"));
-    }
+        String[][] goodArray = {
+                {"1", "2", "3", "4"},
+                {"5", "6", "7", "8"},
+                {"9", "10", "11", "12"},
+                {"13", "14", "15", "16"}
+        };
 
-        public static void processStudents(Set<Student> students) {
-        Iterator<Student> iterator = students.iterator();
-        while (iterator.hasNext()) {
-            Student s = iterator.next();
-            if (s.getAverageGrade() < 3.0) {
-                iterator.remove();
-                s.setCourse(s.getCourse() + 1);
-            }
+        try {
+            processArray(goodArray);
+        } catch (MyArraySizeException e) {
+            System.out.println("ОШИБКА РАЗМЕРА: " + e.getMessage());
+        } catch (MyArrayDataException e) {
+            System.out.println("ОШИБКА ДАННЫХ: " + e.getMessage());
+        }
+
+
+        System.out.println("\n--- Проверка ArrayIndexOutOfBoundsException ---");
+        int[] numbers = {10, 20, 30};
+
+        try {
+            System.out.println("Пытаемся получить элемент по индексу 5...");
+            int value = numbers[5];
+            System.out.println(value);
+        } catch (ArrayIndexOutOfBoundsException e) {
+            System.out.println("ИСКЛЮЧЕНИЕ: Выход за пределы массива! Индекс 5 не существует.");
+        } finally {
+            System.out.println("Этот блок выполнится в любом случае (finally).");
         }
     }
-
-    public static void printStudents(Set<Student> students, int course) {
-        System.out.println("Студенты " + course + " курса:");
-        for (Student s : students) {
-            if (s.getCourse() == course) {
-                System.out.println(s.getName());
-            }
-        }
-        
+}
