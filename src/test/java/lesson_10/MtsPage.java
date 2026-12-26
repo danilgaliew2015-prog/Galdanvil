@@ -15,10 +15,9 @@ public class MtsPage {
     private WebDriver driver;
     private WebDriverWait wait;
 
-    // Локаторы
     private By blockTitle = By.xpath("//*[contains(text(), 'Самое нужное')]");
-    private By icons = By.xpath("//*[@id='category-1512579']/mts-universal-categories-widget/mm-web-master-section/div/div[3]/div/mm-web-universal-container/div/mm-web-categories/section/div[2]/mm-web-horizontal-scroll/mm-web-category-section/section/div[1]/mm-web-category-cell/div/div[1]/mm-web-category-card/mm-web-optional-link/div/mm-web-image");
-    private By esimLink = By.xpath("/html/body/mts-root/div[1]/div/mts-widget-zone/mts-layout-footer/section/mts-footer/div/mts-footer-columns/div/div[1]/div[9]/mts-footer-columns-subcategory/ul/li[9]/div/a");
+    private By icons = By.xpath("//*[contains(@class, 'mm-web-category-cell')]//*[local-name()='svg' or local-name()='img' or local-name()='mm-web-image']");
+    private By esimLink = By.xpath("//a[contains(@href, 'sim-to-esim') or contains(normalize-space(.), 'Перейти на eSIM')]");
     private By searchBtn = By.xpath("//div[contains(@class, 'header-search__btn')]");
     private By searchInput = By.xpath("//textarea[@name='mm-web-search-modal-header-input']");
     private By searchResult = By.xpath("//*[contains(text(), 'Безлимит на такси за границей')]");
@@ -57,7 +56,15 @@ public class MtsPage {
         WebElement link = wait.until(ExpectedConditions.presenceOfElementLocated(esimLink));
         ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", link);
         ((JavascriptExecutor) driver).executeScript("arguments[0].click();", link);
-        System.out.println("URL после клика: " + driver.getCurrentUrl());
+
+        // Переключаемся на новую вкладку
+        String originalHandle = driver.getWindowHandle();
+        for (String handle : driver.getWindowHandles()) {
+            if (!handle.equals(originalHandle)) {
+                driver.switchTo().window(handle);
+                break;
+            }
+        }
     }
 
     public boolean isEsimUrl() {
